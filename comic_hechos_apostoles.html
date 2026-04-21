@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómic: Hechos de los Apóstoles</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Comic Neue', cursive, sans-serif;
+    background: #1a0a2e;
+  }
+
+  .magazine {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #1a0a2e;
+  }
+
+  .mag-cover {
+    background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 40%, #0a1628 100%);
+    padding: 0;
+    text-align: center;
+    border-bottom: 4px solid #ffd700;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mag-header {
+    background: #ffd700;
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a0a2e;
+    letter-spacing: 1px;
+  }
+
+  .mag-title-block { padding: 20px 16px 10px; }
+
+  .mag-title {
+    font-family: 'Bangers', cursive;
+    font-size: 52px;
+    letter-spacing: 3px;
+    color: #ffd700;
+    text-shadow: 3px 3px 0 #8b0000, 5px 5px 0 #4a0000;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .mag-subtitle {
+    font-size: 13px;
+    color: #c9a0ff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .mag-tagline {
+    font-family: 'Bangers', cursive;
+    font-size: 20px;
+    color: #fff;
+    background: #c0392b;
+    display: inline-block;
+    padding: 5px 18px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    transform: rotate(-1deg);
+  }
+
+  .comic-page {
+    background: #f5f0e8;
+    margin: 0;
+    padding: 16px;
+    position: relative;
+  }
+
+  .comic-page:nth-child(even) { background: #ede8da; }
+
+  .page-banner {
+    background: #1a0a2e;
+    color: #ffd700;
+    font-family: 'Bangers', cursive;
+    font-size: 16px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .page-num {
+    background: #ffd700;
+    color: #1a0a2e;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  .panels-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .panel {
+    border: 3px solid #1a0a2e;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    flex: 1;
+  }
+
+  .panel-wide { flex: 2; }
+
+  .panel svg { display: block; width: 100%; }
+
+  .bubble {
+    position: absolute;
+    background: white;
+    border: 2px solid #1a0a2e;
+    border-radius: 16px;
+    padding: 5px 9px;
+    font-family: 'Comic Neue', cursive;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a0a2e;
+    line-height: 1.3;
+    max-width: 110px;
+    text-align: center;
+    z-index: 10;
+  }
+
+  .bubble::after {
+    content: '';
+    position: absolute;
+    width: 10px; height: 10px;
+    background: white;
+    border-right: 2px solid #1a0a2e;
+    border-bottom: 2px solid #1a0a2e;
+    bottom: -7px; left: 16px;
+    transform: rotate(45deg);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+
+  .bubble.top::after {
+    bottom: auto; top: -7px;
+    transform: rotate(225deg);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+
+  .caption-box {
+    position: absolute;
+    background: #1a0a2e;
+    color: #ffd700;
+    font-family: 'Comic Neue', cursive;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 8px;
+    top: 6px; left: 6px;
+    max-width: 120px;
+    z-index: 10;
+    letter-spacing: 0.5px;
+  }
+
+  .caption-box.bottom-right {
+    top: auto; bottom: 6px;
+    left: auto; right: 6px;
+  }
+
+  .panel-title {
+    background: #c0392b;
+    color: #fff;
+    font-family: 'Bangers', cursive;
+    font-size: 14px;
+    padding: 3px 10px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .fx {
+    position: absolute;
+    font-family: 'Bangers', cursive;
+    color: #ffd700;
+    text-shadow: 2px 2px 0 #c0392b, -1px -1px 0 #8b0000;
+    z-index: 9;
+    pointer-events: none;
+  }
+
+  .section-divider {
+    background: #2d1b69;
+    color: #ffd700;
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    letter-spacing: 3px;
+    padding: 10px 20px;
+    text-align: center;
+    border-top: 3px solid #ffd700;
+    border-bottom: 3px solid #ffd700;
+  }
+
+  .mag-footer {
+    background: #ffd700;
+    color: #1a0a2e;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 16px;
+    display: flex;
+    justify-content: space-between;
+    letter-spacing: 0.5px;
+  }
+
+  .intro-box {
+    background: #2d1b69;
+    color: #e8d5ff;
+    padding: 12px 16px;
+    font-size: 12px;
+    line-height: 1.6;
+    border-left: 4px solid #ffd700;
+    margin: 0 16px 12px;
+  }
+
+  .intro-box strong {
+    color: #ffd700;
+    font-family: 'Bangers', cursive;
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .starburst {
+    position: absolute;
+    font-family: 'Bangers', cursive;
+    font-size: 12px;
+    color: #1a0a2e;
+    background: #ffd700;
+    width: 62px; height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    z-index: 20;
+  }
+
+  @media print {
+    body { background: white; }
+    .comic-page { page-break-inside: avoid; }
+    .section-divider { page-break-before: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="magazine">
+
+  <!-- PORTADA -->
+  <div class="mag-cover">
+    <div class="mag-header">
+      <span>📖 EDICIÓN ESPECIAL BIBLICA</span>
+      <span>REVISTA FE &amp; HISTORIA · Nº 28</span>
+      <span>ABRIL 2026</span>
+    </div>
+    <div class="mag-title-block">
+      <div class="mag-title">HECHOS DE LOS<br>APÓSTOLES</div>
+      <div class="mag-subtitle">El cómic completo</div>
+      <div class="mag-tagline">¡La historia que cambió el mundo!</div>
+    </div>
+    <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="glow1" cx="50%" cy="60%" r="50%">
+          <stop offset="0%" stop-color="#ffd700" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="680" height="220" fill="#0a0a2e"/>
+      <circle cx="340" cy="60" r="80" fill="url(#glow1)"/>
+      <line x1="340" y1="10" x2="100" y2="220" stroke="#ffd700" stroke-width="1" stroke-opacity="0.15"/>
+      <line x1="340" y1="10" x2="200" y2="220" stroke="#ffd700" stroke-width="1" stroke-opacity="0.15"/>
+      <line x1="340" y1="10" x2="300" y2="220" stroke="#ffd700" stroke-width="1" stroke-opacity="0.2"/>
+      <line x1="340" y1="10" x2="380" y2="220" stroke="#ffd700" stroke-width="1" stroke-opacity="0.2"/>
+      <line x1="340" y1="10" x2="480" y2="220" stroke="#ffd700" stroke-width="1" stroke-opacity="0.15"/>
+      <line x1="340" y1="10" x2="580" y2="220" stroke="#ffd700" stroke-width="1" stroke-opacity="0.15"/>
+      <g transform="translate(305,15)">
+        <ellipse cx="35" cy="18" rx="22" ry="11" fill="white" opacity="0.95"/>
+        <ellipse cx="20" cy="14" rx="10" ry="6" fill="white" opacity="0.9"/>
+        <ellipse cx="50" cy="14" rx="10" ry="6" fill="white" opacity="0.9"/>
+        <ellipse cx="35" cy="16" rx="6" ry="5" fill="#ffe090"/>
+        <circle cx="40" cy="12" r="4" fill="white"/>
+        <circle cx="42" cy="11" r="1.5" fill="#333"/>
+        <polygon points="44,12 49,11 45,14" fill="#ffa500"/>
+      </g>
+      <g opacity="0.9">
+        <ellipse cx="120" cy="100" rx="10" ry="22" fill="#ff6600" opacity="0.7"/>
+        <ellipse cx="120" cy="100" rx="6" ry="16" fill="#ffcc00" opacity="0.8"/>
+        <ellipse cx="200" cy="95" rx="10" ry="20" fill="#ff6600" opacity="0.7"/>
+        <ellipse cx="200" cy="95" rx="6" ry="14" fill="#ffcc00" opacity="0.8"/>
+        <ellipse cx="280" cy="98" rx="10" ry="21" fill="#ff6600" opacity="0.7"/>
+        <ellipse cx="280" cy="98" rx="6" ry="15" fill="#ffcc00" opacity="0.8"/>
+        <ellipse cx="400" cy="97" rx="10" ry="20" fill="#ff6600" opacity="0.7"/>
+        <ellipse cx="400" cy="97" rx="6" ry="15" fill="#ffcc00" opacity="0.8"/>
+        <ellipse cx="480" cy="100" rx="10" ry="22" fill="#ff6600" opacity="0.7"/>
+        <ellipse cx="480" cy="100" rx="6" ry="16" fill="#ffcc00" opacity="0.8"/>
+        <ellipse cx="560" cy="96" rx="10" ry="20" fill="#ff6600" opacity="0.7"/>
+        <ellipse cx="560" cy="96" rx="6" ry="14" fill="#ffcc00" opacity="0.8"/>
+      </g>
+      <g transform="translate(90,108)">
+        <circle cx="0" cy="0" r="14" fill="#4a3f8a"/>
+        <rect x="-14" y="14" width="28" height="50" rx="6" fill="#4a3f8a"/>
+      </g>
+      <g transform="translate(170,112)">
+        <circle cx="0" cy="0" r="13" fill="#6b3a8a"/>
+        <rect x="-13" y="13" width="26" height="48" rx="6" fill="#6b3a8a"/>
+      </g>
+      <g transform="translate(255,104)">
+        <circle cx="0" cy="0" r="16" fill="#1a3a8a"/>
+        <rect x="-16" y="16" width="32" height="56" rx="7" fill="#1a3a8a"/>
+      </g>
+      <g transform="translate(340,110)">
+        <circle cx="0" cy="0" r="14" fill="#5a8a3a"/>
+        <rect x="-14" y="14" width="28" height="50" rx="6" fill="#5a8a3a"/>
+      </g>
+      <g transform="translate(420,108)">
+        <circle cx="0" cy="0" r="14" fill="#8a3a3a"/>
+        <rect x="-14" y="14" width="28" height="50" rx="6" fill="#8a3a3a"/>
+      </g>
+      <g transform="translate(500,112)">
+        <circle cx="0" cy="0" r="13" fill="#3a6a8a"/>
+        <rect x="-13" y="13" width="26" height="48" rx="6" fill="#3a6a8a"/>
+      </g>
+      <g transform="translate(576,110)">
+        <circle cx="0" cy="0" r="14" fill="#7a5a2a"/>
+        <rect x="-14" y="14" width="28" height="50" rx="6" fill="#7a5a2a"/>
+      </g>
+      <rect x="0" y="185" width="680" height="35" fill="#1a0a2e" opacity="0.7"/>
+      <text x="340" y="208" text-anchor="middle" fill="#ffd700" font-family="Bangers,cursive" font-size="18" letter-spacing="2">PENTECOSTÉS · PABLO · PEDRO · ANANÍAS · ESTEBAN</text>
+    </svg>
+    <div style="padding: 0 16px 16px;">
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <span style="background:#c0392b;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:3px;letter-spacing:1px;">✦ PENTECOSTÉS</span>
+        <span style="background:#1a3a8a;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:3px;letter-spacing:1px;">✦ PEDRO PREDICA</span>
+        <span style="background:#2e7d32;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:3px;letter-spacing:1px;">✦ PABLO MISIONERO</span>
+        <span style="background:#6a1b9a;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:3px;letter-spacing:1px;">✦ IGLESIA PRIMITIVA</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-box">
+    <strong>¿De qué trata este cómic?</strong><br>
+    El libro de Hechos de los Apóstoles narra cómo el Espíritu Santo transformó a un grupo de discípulos asustados en valientes misioneros que llevaron el Evangelio por todo el mundo conocido. Desde Jerusalén hasta Roma, esta es la historia de los primeros cristianos.
+  </div>
+
+  <!-- PÁGINA 1 -->
+  <div class="comic-page">
+    <div class="page-banner">
+      <span>CAPÍTULO 1 · LA PROMESA DEL ESPÍRITU</span>
+      <span class="page-num">PÁG 1</span>
+    </div>
+    <div class="panels-row">
+      <div class="panel panel-wide" style="min-height:160px; position:relative;">
+        <div class="panel-title">La Ascensión (Hechos 1)</div>
+        <svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="130" fill="#87CEEB"/>
+          <rect x="0" y="80" width="320" height="50" fill="#6aaa5a"/>
+          <ellipse cx="60" cy="25" rx="35" ry="18" fill="white" opacity="0.9"/>
+          <ellipse cx="90" cy="20" rx="30" ry="16" fill="white" opacity="0.85"/>
+          <ellipse cx="250" cy="30" rx="30" ry="16" fill="white" opacity="0.9"/>
+          <ellipse cx="275" cy="25" rx="28" ry="15" fill="white" opacity="0.85"/>
+          <g transform="translate(148,8)">
+            <circle cx="12" cy="8" r="9" fill="#f5c98a"/>
+            <rect x="4" y="16" width="16" height="35" rx="4" fill="white"/>
+            <rect x="-10" y="20" width="15" height="6" rx="3" fill="white" transform="rotate(-20,0,20)"/>
+            <rect x="19" y="20" width="15" height="6" rx="3" fill="white" transform="rotate(20,19,20)"/>
+            <circle cx="12" cy="8" r="13" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="4 2" opacity="0.8"/>
+            <line x1="12" y1="-5" x2="12" y2="-20" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+            <line x1="0" y1="4" x2="-15" y2="0" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+            <line x1="24" y1="4" x2="39" y2="0" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+          </g>
+          <ellipse cx="160" cy="68" rx="40" ry="16" fill="white" opacity="0.95"/>
+          <g transform="translate(30,75)">
+            <circle cx="0" cy="6" r="7" fill="#8B6914"/>
+            <rect x="-7" y="12" width="14" height="22" rx="3" fill="#5c4a2a"/>
+            <circle cx="24" cy="5" r="7" fill="#f5c98a"/>
+            <rect x="17" y="11" width="14" height="22" rx="3" fill="#2c5f8a"/>
+            <circle cx="48" cy="7" r="7" fill="#c8a07a"/>
+            <rect x="41" y="13" width="14" height="22" rx="3" fill="#7a3a8a"/>
+            <circle cx="72" cy="5" r="7" fill="#8B6914"/>
+            <rect x="65" y="11" width="14" height="22" rx="3" fill="#8a5a2a"/>
+            <circle cx="96" cy="6" r="7" fill="#f5c98a"/>
+            <rect x="89" y="12" width="14" height="22" rx="3" fill="#3a8a5a"/>
+            <line x1="96" y1="12" x2="96" y2="-5" stroke="#f5c98a" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(190,75)">
+            <circle cx="0" cy="6" r="7" fill="#c8a07a"/>
+            <rect x="-7" y="12" width="14" height="22" rx="3" fill="#2a4a8a"/>
+            <circle cx="24" cy="5" r="7" fill="#8B6914"/>
+            <rect x="17" y="11" width="14" height="22" rx="3" fill="#6a3a6a"/>
+            <circle cx="48" cy="7" r="7" fill="#f5c98a"/>
+            <rect x="41" y="13" width="14" height="22" rx="3" fill="#8a4a2a"/>
+          </g>
+          <g transform="translate(70,35)">
+            <circle cx="0" cy="0" r="6" fill="white"/>
+            <ellipse cx="-10" cy="2" rx="12" ry="7" fill="white" opacity="0.8"/>
+            <ellipse cx="10" cy="2" rx="12" ry="7" fill="white" opacity="0.8"/>
+          </g>
+          <g transform="translate(230,38)">
+            <circle cx="0" cy="0" r="6" fill="white"/>
+            <ellipse cx="-10" cy="2" rx="12" ry="7" fill="white" opacity="0.8"/>
+            <ellipse cx="10" cy="2" rx="12" ry="7" fill="white" opacity="0.8"/>
+          </g>
+        </svg>
+        <div class="bubble" style="top:12px; right:10px; max-width:100px; font-size:10px;">Recibiréis el Espíritu Santo...</div>
+        <div class="bubble top" style="bottom:22px; left:10px; max-width:105px; font-size:10px;">¡Volverá tal como se fue!</div>
+      </div>
+      <div class="panel" style="min-height:160px; position:relative;">
+        <div class="panel-title">En el aposento alto</div>
+        <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="130" fill="#c9a86c"/>
+          <rect x="10" y="10" width="180" height="110" rx="4" fill="#e8d5b0"/>
+          <rect x="75" y="15" width="50" height="45" rx="25" fill="#87CEEB"/>
+          <line x1="100" y1="15" x2="100" y2="55" stroke="#8B6914" stroke-width="2"/>
+          <line x1="75" y1="35" x2="125" y2="35" stroke="#8B6914" stroke-width="2"/>
+          <rect x="25" y="80" width="150" height="10" rx="3" fill="#8B6914"/>
+          <rect x="30" y="90" width="6" height="20" fill="#7a5a14"/>
+          <rect x="164" y="90" width="6" height="20" fill="#7a5a14"/>
+          <rect x="55" y="68" width="5" height="14" fill="#fffde7"/>
+          <ellipse cx="57" cy="66" rx="3" ry="5" fill="#ff9800" opacity="0.9"/>
+          <rect x="140" y="68" width="5" height="14" fill="#fffde7"/>
+          <ellipse cx="142" cy="66" rx="3" ry="5" fill="#ff9800" opacity="0.9"/>
+          <g transform="translate(40,48)">
+            <circle cx="0" cy="0" r="8" fill="#f5c98a"/>
+            <rect x="-8" y="8" width="16" height="25" rx="4" fill="#3a2a8a"/>
+            <ellipse cx="0" cy="-3" rx="11" ry="8" fill="#2a1a6a" opacity="0.8"/>
+            <line x1="-4" y1="16" x2="4" y2="14" stroke="#f5c98a" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(100,44)">
+            <circle cx="0" cy="0" r="9" fill="#c8a07a"/>
+            <rect x="-9" y="9" width="18" height="28" rx="4" fill="#2c3e8a"/>
+            <circle cx="0" cy="-5" r="5" fill="none" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3 2"/>
+          </g>
+          <g transform="translate(155,48)">
+            <circle cx="0" cy="0" r="8" fill="#f5c98a"/>
+            <rect x="-8" y="8" width="16" height="25" rx="4" fill="#8a3a2a"/>
+          </g>
+        </svg>
+        <div class="bubble" style="bottom:26px; left:8px; max-width:95px; font-size:10px;">Oraban juntos sin cesar...</div>
+      </div>
+    </div>
+
+    <div class="panels-row">
+      <div class="panel" style="min-height:160px; position:relative;">
+        <div class="panel-title" style="background:#e74c3c;">¡Pentecostés! (Hch 2)</div>
+        <svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="140" fill="#1a0a2e"/>
+          <ellipse cx="90" cy="70" rx="70" ry="60" fill="#ff6600" opacity="0.15"/>
+          <path d="M90,20 Q80,50 70,70 Q75,90 90,95 Q105,90 110,70 Q100,50 90,20z" fill="#ff4500"/>
+          <path d="M90,30 Q83,55 78,72 Q82,88 90,92 Q98,88 102,72 Q97,55 90,30z" fill="#ff8c00"/>
+          <path d="M90,42 Q85,60 84,74 Q87,86 90,88 Q93,86 96,74 Q95,60 90,42z" fill="#ffd700"/>
+          <path d="M50,35 Q43,55 40,70 Q44,82 52,85 Q60,82 63,70 Q57,55 50,35z" fill="#ff6600" opacity="0.8"/>
+          <path d="M50,45 Q45,60 44,72 Q47,80 52,82 Q57,80 59,72 Q56,60 50,45z" fill="#ffd700" opacity="0.7"/>
+          <path d="M130,38 Q137,58 140,72 Q136,83 128,86 Q120,83 117,72 Q123,58 130,38z" fill="#ff6600" opacity="0.8"/>
+          <path d="M130,48 Q135,62 136,73 Q133,81 128,83 Q123,81 121,73 Q124,62 130,48z" fill="#ffd700" opacity="0.7"/>
+          <g transform="translate(25,85)">
+            <path d="M17,0 Q13,10 11,18 Q14,24 18,25 Q22,24 24,18 Q21,10 17,0z" fill="#ff6600"/>
+            <path d="M17,5 Q14,12 13,18 Q15,22 18,23 Q21,22 22,18 Q20,12 17,5z" fill="#ffd700"/>
+            <circle cx="17" cy="28" r="9" fill="#c8a07a"/>
+            <rect x="8" y="37" width="18" height="30" rx="4" fill="#2a4a8a"/>
+          </g>
+          <g transform="translate(70,82)">
+            <path d="M20,0 Q16,10 14,18 Q17,24 21,25 Q25,24 27,18 Q24,10 20,0z" fill="#ff6600"/>
+            <path d="M20,5 Q17,12 16,18 Q18,22 21,23 Q24,22 25,18 Q23,12 20,5z" fill="#ffd700"/>
+            <circle cx="20" cy="28" r="10" fill="#f5c98a"/>
+            <rect x="10" y="38" width="20" height="30" rx="4" fill="#3a8a3a"/>
+          </g>
+          <g transform="translate(120,84)">
+            <path d="M17,0 Q13,10 11,18 Q14,24 18,25 Q22,24 24,18 Q21,10 17,0z" fill="#ff6600"/>
+            <path d="M17,5 Q14,12 13,18 Q15,22 18,23 Q21,22 22,18 Q20,12 17,5z" fill="#ffd700"/>
+            <circle cx="17" cy="28" r="9" fill="#8B6914"/>
+            <rect x="8" y="37" width="18" height="30" rx="4" fill="#6a2a8a"/>
+          </g>
+          <path d="M15,55 Q40,48 65,55" stroke="white" stroke-width="1.5" fill="none" stroke-dasharray="4 3" opacity="0.5"/>
+          <path d="M115,50 Q140,44 165,52" stroke="white" stroke-width="1.5" fill="none" stroke-dasharray="4 3" opacity="0.5"/>
+        </svg>
+        <div class="fx" style="top:6px; left:6px; font-size:22px;">¡WHOOSH!</div>
+        <div class="bubble" style="bottom:18px; left:8px; max-width:100px; font-size:10px;">¡Hablan en otras lenguas!</div>
+      </div>
+
+      <div class="panel" style="min-height:160px; position:relative;">
+        <div class="panel-title" style="background:#1a3a8a;">Pedro predica (Hch 2)</div>
+        <svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="140" fill="#e8d5a0"/>
+          <rect x="10" y="75" width="40" height="50" rx="2" fill="#b09060"/>
+          <rect x="135" y="72" width="40" height="55" rx="2" fill="#b09060"/>
+          <rect x="130" y="60" width="20" height="20" rx="10" fill="#87CEEB"/>
+          <g transform="translate(0,95)">
+            <circle cx="20" cy="5" r="6" fill="#8B6914"/>
+            <circle cx="40" cy="3" r="6" fill="#c8a07a"/>
+            <circle cx="60" cy="5" r="6" fill="#f5c98a"/>
+            <circle cx="80" cy="4" r="6" fill="#8B6914"/>
+            <circle cx="100" cy="5" r="6" fill="#c8a07a"/>
+            <circle cx="120" cy="3" r="6" fill="#f5c98a"/>
+            <circle cx="140" cy="5" r="6" fill="#8B6914"/>
+            <circle cx="160" cy="4" r="6" fill="#c8a07a"/>
+          </g>
+          <g transform="translate(76,28)">
+            <circle cx="14" cy="5" r="17" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="4 2"/>
+            <circle cx="14" cy="5" r="10" fill="#c8a07a"/>
+            <ellipse cx="14" cy="12" rx="7" ry="4" fill="#7a5a14"/>
+            <rect x="3" y="14" width="22" height="38" rx="5" fill="#1a3a8a"/>
+            <rect x="-4" y="18" width="16" height="32" rx="4" fill="#c0392b" transform="rotate(-8,0,18)"/>
+            <rect x="18" y="14" width="10" height="5" rx="2" fill="#1a3a8a" transform="rotate(-45,18,14)"/>
+            <circle cx="28" cy="7" r="5" fill="#c8a07a"/>
+          </g>
+          <rect x="60" y="80" width="60" height="8" rx="1" fill="#8B7355"/>
+          <rect x="55" y="86" width="70" height="6" rx="1" fill="#7a6240"/>
+        </svg>
+        <div class="bubble" style="top:28px; right:6px; max-width:100px; font-size:10px;">¡Arrepentíos y bautizaos en el nombre de Jesús!</div>
+      </div>
+
+      <div class="panel" style="min-height:160px; position:relative;">
+        <div class="panel-title" style="background:#2e7d32;">¡3,000 bautizados!</div>
+        <svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="140" fill="#87CEEB"/>
+          <rect x="0" y="75" width="180" height="65" fill="#4a90c4"/>
+          <ellipse cx="90" cy="100" rx="60" ry="15" fill="none" stroke="white" stroke-width="1" opacity="0.5"/>
+          <ellipse cx="90" cy="100" rx="40" ry="10" fill="none" stroke="white" stroke-width="1" opacity="0.5"/>
+          <rect x="0" y="110" width="40" height="30" fill="#6aaa5a"/>
+          <rect x="140" y="110" width="40" height="30" fill="#6aaa5a"/>
+          <g transform="translate(0,55)">
+            <circle cx="10" cy="5" r="5" fill="#8B6914"/>
+            <circle cx="22" cy="4" r="5" fill="#c8a07a"/>
+            <circle cx="34" cy="5" r="5" fill="#f5c98a"/>
+            <circle cx="46" cy="4" r="5" fill="#8B6914"/>
+          </g>
+          <g transform="translate(105,55)">
+            <circle cx="10" cy="5" r="5" fill="#c8a07a"/>
+            <circle cx="22" cy="4" r="5" fill="#f5c98a"/>
+            <circle cx="34" cy="5" r="5" fill="#8B6914"/>
+            <circle cx="46" cy="4" r="5" fill="#c8a07a"/>
+          </g>
+          <g transform="translate(65,65)">
+            <circle cx="12" cy="0" r="9" fill="#c8a07a"/>
+            <rect x="4" y="9" width="16" height="28" rx="4" fill="white"/>
+            <rect x="18" y="12" width="12" height="4" rx="2" fill="white" transform="rotate(-30,18,12)"/>
+          </g>
+          <g transform="translate(100,68)">
+            <circle cx="10" cy="0" r="8" fill="#f5c98a"/>
+            <rect x="3" y="8" width="14" height="24" rx="4" fill="#add8e6"/>
+          </g>
+          <path d="M95,80 Q100,72 108,80" stroke="white" stroke-width="2" fill="none"/>
+          <text x="90" y="140" text-anchor="middle" fill="white" font-family="Bangers,cursive" font-size="28" letter-spacing="1" opacity="0.9">¡+3,000!</text>
+        </svg>
+        <div class="caption-box">Ese mismo día se añadieron 3,000 personas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PÁGINA 2 -->
+  <div class="section-divider">✦ LA IGLESIA PRIMITIVA Y SUS PRIMERAS PRUEBAS ✦</div>
+  <div class="comic-page">
+    <div class="page-banner">
+      <span>CAPÍTULO 2 · MILAGROS, PERSECUCIÓN Y ESTEBAN</span>
+      <span class="page-num">PÁG 2</span>
+    </div>
+    <div class="panels-row">
+      <div class="panel" style="min-height:155px; position:relative;">
+        <div class="panel-title">La primera comunidad (Hch 2-4)</div>
+        <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="130" fill="#f5ead0"/>
+          <polygon points="40,50 100,20 160,50" fill="#c8a86c"/>
+          <rect x="50" y="50" width="100" height="60" fill="#e8d5a0"/>
+          <rect x="84" y="78" width="22" height="32" rx="3" fill="#8B6914"/>
+          <rect x="60" y="75" width="80" height="8" rx="2" fill="#8B6914"/>
+          <ellipse cx="100" cy="73" rx="18" ry="8" fill="#e8c080"/>
+          <ellipse cx="100" cy="72" rx="14" ry="6" fill="#c8a060"/>
+          <circle cx="30" cy="80" r="7" fill="#f5c98a"/>
+          <rect x="23" y="87" width="14" height="22" rx="3" fill="#2a4a8a"/>
+          <circle cx="170" cy="80" r="7" fill="#c8a07a"/>
+          <rect x="163" y="87" width="14" height="22" rx="3" fill="#8a3a2a"/>
+          <ellipse cx="70" cy="100" rx="8" ry="6" fill="#ffd700"/>
+          <text x="70" y="103" text-anchor="middle" fill="#8B6914" font-size="8" font-weight="bold">$</text>
+          <text x="100" y="60" text-anchor="middle" fill="#c0392b" font-size="14">♥</text>
+          <text x="145" y="68" text-anchor="middle" fill="#c0392b" font-size="10">♥</text>
+          <text x="58" y="68" text-anchor="middle" fill="#c0392b" font-size="10">♥</text>
+        </svg>
+        <div class="bubble" style="bottom:20px; right:8px; max-width:108px; font-size:10px;">Tenían todo en común y se ayudaban</div>
+      </div>
+
+      <div class="panel panel-wide" style="min-height:155px; position:relative;">
+        <div class="panel-title" style="background:#6a1b9a;">Pedro sana al cojo (Hch 3)</div>
+        <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="130" fill="#e8d5a0"/>
+          <rect x="90" y="10" width="120" height="100" rx="4" fill="#c8a86c"/>
+          <rect x="100" y="10" width="100" height="90" rx="40" fill="#b09060"/>
+          <rect x="110" y="15" width="80" height="80" rx="35" fill="#87CEEB" opacity="0.6"/>
+          <rect x="90" y="10" width="15" height="100" fill="#c8a86c"/>
+          <rect x="195" y="10" width="15" height="100" fill="#c8a86c"/>
+          <rect x="80" y="100" width="140" height="8" rx="1" fill="#a08040"/>
+          <rect x="70" y="106" width="160" height="7" rx="1" fill="#907030"/>
+          <g transform="translate(12,65)">
+            <circle cx="15" cy="0" r="9" fill="#8B6914"/>
+            <rect x="6" y="9" width="18" height="22" rx="4" fill="#5c3a1a"/>
+            <path d="M6,28 Q0,35 5,42" stroke="#5c3a1a" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M24,28 Q30,35 25,42" stroke="#5c3a1a" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="35" cy="42" rx="10" ry="5" fill="#8B6914"/>
+          </g>
+          <g transform="translate(175,30)">
+            <circle cx="15" cy="0" r="10" fill="#c8a07a"/>
+            <rect x="5" y="10" width="20" height="32" rx="5" fill="#2c5f8a"/>
+            <rect x="-20" y="15" width="28" height="7" rx="3" fill="#2c5f8a" transform="rotate(-15,-20,15)"/>
+            <circle cx="-18" cy="10" r="7" fill="#c8a07a"/>
+          </g>
+          <g transform="translate(215,35)">
+            <circle cx="12" cy="0" r="9" fill="#f5c98a"/>
+            <rect x="4" y="9" width="16" height="28" rx="4" fill="#8a3a2a"/>
+          </g>
+          <line x1="158" y1="65" x2="55" y2="80" stroke="#ffd700" stroke-width="2" stroke-dasharray="5 3" opacity="0.7"/>
+          <text x="90" y="52" font-family="Bangers,cursive" font-size="16" fill="#ffd700" text-anchor="middle" transform="rotate(-10,90,52)">¡LEVÁNTATE!</text>
+        </svg>
+        <div class="bubble" style="top:40px; left:155px; max-width:105px; font-size:10px; transform:rotate(-2deg);">No tengo plata ni oro, pero lo que tengo te doy...</div>
+        <div class="fx" style="bottom:22px; right:30px; font-size:20px; transform:rotate(8deg);">¡SANA!</div>
+      </div>
+    </div>
+
+    <div class="panels-row">
+      <div class="panel" style="min-height:150px; position:relative;">
+        <div class="panel-title" style="background:#c0392b;">Ananías y Safira (Hch 5)</div>
+        <svg viewBox="0 0 180 130" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="130" fill="#f0e0c0"/>
+          <rect x="5" y="5" width="170" height="120" rx="4" fill="#e8d5a0"/>
+          <rect x="65" y="55" width="50" height="10" rx="3" fill="#8B6914"/>
+          <ellipse cx="80" cy="54" rx="12" ry="8" fill="#ffd700"/>
+          <ellipse cx="100" cy="54" rx="10" ry="7" fill="#daa520"/>
+          <g transform="translate(25,60)">
+            <circle cx="12" cy="0" r="8" fill="#c8a07a"/>
+            <rect x="4" y="8" width="16" height="26" rx="4" fill="#5c4a2a" transform="rotate(30,4,8)"/>
+            <ellipse cx="32" cy="28" rx="8" ry="5" fill="#c8a070"/>
+          </g>
+          <path d="M110,20 L95,50 L105,50 L88,80" stroke="#ffd700" stroke-width="3" fill="none"/>
+          <path d="M110,20 L95,50 L105,50 L88,80" stroke="white" stroke-width="1" fill="none" opacity="0.6"/>
+          <g transform="translate(130,35)">
+            <circle cx="12" cy="0" r="9" fill="#c8a07a"/>
+            <line x1="6" y1="-2" x2="12" y2="0" stroke="#7a5a14" stroke-width="2"/>
+            <line x1="12" y1="0" x2="18" y2="-2" stroke="#7a5a14" stroke-width="2"/>
+            <rect x="3" y="9" width="18" height="28" rx="4" fill="#2c5f8a"/>
+            <line x1="3" y1="20" x2="-12" y2="32" stroke="#c8a07a" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="bubble" style="top:28px; right:8px; max-width:100px; font-size:10px; transform:rotate(-2deg);">¡Mentiste a Dios, no a los hombres!</div>
+      </div>
+
+      <div class="panel panel-wide" style="min-height:150px; position:relative;">
+        <div class="panel-title" style="background:#1a0a2e;">Esteban, el primer mártir (Hch 7)</div>
+        <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="130" fill="#d4c4a0"/>
+          <rect width="300" height="70" fill="#e8c860" opacity="0.4"/>
+          <path d="M150,0 L130,130 L170,130z" fill="#ffd700" opacity="0.2"/>
+          <g transform="translate(15,60)">
+            <circle cx="0" cy="0" r="7" fill="#8B6914"/>
+            <rect x="-7" y="7" width="14" height="22" rx="3" fill="#5c3a1a"/>
+            <line x1="7" y1="7" x2="22" y2="-5" stroke="#8B6914" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="24" cy="-8" rx="5" ry="4" fill="#8B7355"/>
+          </g>
+          <g transform="translate(40,55)">
+            <circle cx="0" cy="0" r="7" fill="#c8a07a"/>
+            <rect x="-7" y="7" width="14" height="22" rx="3" fill="#6a3a2a"/>
+            <line x1="-7" y1="10" x2="-22" y2="0" stroke="#c8a07a" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="-25" cy="-2" rx="5" ry="4" fill="#9B8365"/>
+          </g>
+          <ellipse cx="80" cy="70" rx="7" ry="5" fill="#8B7355" transform="rotate(20,80,70)"/>
+          <ellipse cx="120" cy="55" rx="6" ry="4" fill="#9B8365" transform="rotate(-15,120,55)"/>
+          <g transform="translate(130,45)">
+            <circle cx="20" cy="8" r="20" fill="#ffd700" opacity="0.25"/>
+            <circle cx="20" cy="8" r="14" fill="none" stroke="#ffd700" stroke-width="2"/>
+            <circle cx="20" cy="8" r="11" fill="#f5c98a"/>
+            <circle cx="17" cy="7" r="1.5" fill="#5a3a10"/>
+            <circle cx="23" cy="7" r="1.5" fill="#5a3a10"/>
+            <path d="M17,11 Q20,14 23,11" stroke="#5a3a10" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <rect x="10" y="18" width="20" height="36" rx="5" fill="#fff"/>
+            <path d="M10,48 Q5,55 8,62" stroke="#e8d5a0" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M30,48 Q35,55 32,62" stroke="#e8d5a0" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <line x1="10" y1="24" x2="-2" y2="12" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <line x1="30" y1="24" x2="42" y2="12" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(238,55)">
+            <circle cx="10" cy="0" r="8" fill="#8B6914"/>
+            <rect x="3" y="8" width="14" height="25" rx="3" fill="#4a2a1a"/>
+            <ellipse cx="25" cy="25" rx="15" ry="8" fill="#8B6914" opacity="0.7"/>
+          </g>
+          <ellipse cx="160" cy="18" rx="35" ry="14" fill="#ffd700" opacity="0.4"/>
+          <text x="160" y="22" text-anchor="middle" fill="#8B6914" font-size="9" font-weight="bold">¡Veo el cielo abierto!</text>
+          <text x="252" y="52" text-anchor="middle" fill="#1a0a2e" font-size="9" font-weight="bold">Saulo</text>
+        </svg>
+        <div class="bubble top" style="bottom:22px; left:8px; max-width:110px; font-size:10px;">Señor, no les tomes en cuenta este pecado...</div>
+        <div class="bubble" style="bottom:22px; right:8px; max-width:100px; font-size:10px; background:#fff9c4;">Ese hombre se llamaba Saulo...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PÁGINA 3 -->
+  <div class="section-divider">✦ LA CONVERSIÓN DE PABLO Y LAS MISIONES ✦</div>
+  <div class="comic-page">
+    <div class="page-banner">
+      <span>CAPÍTULO 3 · PABLO: DE PERSEGUIDOR A APÓSTOL</span>
+      <span class="page-num">PÁG 3</span>
+    </div>
+    <div class="panels-row">
+      <div class="panel panel-wide" style="min-height:200px; position:relative;">
+        <div class="panel-title" style="background:#c0392b; font-size:15px;">¡El camino de Damasco! (Hch 9)</div>
+        <svg viewBox="0 0 340 175" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="175" fill="#e8c860"/>
+          <rect x="0" y="110" width="340" height="65" fill="#c4a060"/>
+          <ellipse cx="60" cy="118" rx="80" ry="20" fill="#d4b070"/>
+          <ellipse cx="280" cy="122" rx="80" ry="18" fill="#d4b070"/>
+          <path d="M170,0 L90,175 L250,175z" fill="white" opacity="0.35"/>
+          <path d="M170,0 L120,175 L220,175z" fill="white" opacity="0.35"/>
+          <circle cx="170" cy="15" r="30" fill="#ffd700" opacity="0.8"/>
+          <ellipse cx="170" cy="15" rx="50" ry="30" fill="#fff" opacity="0.4"/>
+          <g transform="translate(120,80)">
+            <ellipse cx="40" cy="30" rx="38" ry="18" fill="#8B6914"/>
+            <rect x="60" y="15" width="18" height="30" rx="5" fill="#8B6914"/>
+            <circle cx="74" cy="12" r="12" fill="#8B6914"/>
+            <rect x="10" y="42" width="8" height="22" rx="3" fill="#7a5a14" transform="rotate(-10,10,42)"/>
+            <rect x="26" y="44" width="8" height="22" rx="3" fill="#7a5a14"/>
+            <rect x="50" y="44" width="8" height="22" rx="3" fill="#7a5a14" transform="rotate(8,50,44)"/>
+            <rect x="64" y="42" width="8" height="22" rx="3" fill="#7a5a14" transform="rotate(15,64,42)"/>
+            <ellipse cx="84" cy="10" rx="8" ry="5" fill="#7a5a14"/>
+          </g>
+          <g transform="translate(65,95)">
+            <rect x="0" y="15" width="55" height="18" rx="5" fill="#4a2a1a" transform="rotate(-5,0,15)"/>
+            <circle cx="55" cy="18" r="10" fill="#c8a07a"/>
+            <rect x="47" y="10" width="16" height="10" rx="2" fill="#8B7355"/>
+            <line x1="45" y1="18" x2="30" y2="8" stroke="#c8a07a" stroke-width="5" stroke-linecap="round"/>
+            <line x1="55" y1="18" x2="65" y2="8" stroke="#c8a07a" stroke-width="5" stroke-linecap="round"/>
+            <line x1="55" y1="28" x2="55" y2="46" stroke="#4a2a1a" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <text x="170" y="50" text-anchor="middle" font-family="Bangers,cursive" font-size="18" fill="#1a0a2e" letter-spacing="1">¡SAULO! ¡SAULO!</text>
+          <text x="170" y="70" text-anchor="middle" font-family="Bangers,cursive" font-size="14" fill="#2a1a6e">¿Por qué me persigues?</text>
+          <g transform="translate(240,100)">
+            <circle cx="10" cy="0" r="7" fill="#8B6914"/>
+            <rect x="3" y="7" width="14" height="20" rx="3" fill="#6a4a2a" transform="rotate(20,3,7)"/>
+          </g>
+          <ellipse cx="170" cy="150" rx="80" ry="18" fill="#c4a060" opacity="0.7"/>
+          <text x="90" y="90" fill="#ffd700" font-size="14">✦</text>
+          <text x="240" y="85" fill="#ffd700" font-size="12">✦</text>
+          <text x="155" y="100" fill="white" font-size="10">✦</text>
+        </svg>
+        <div class="bubble" style="bottom:22px; left:10px; max-width:115px; font-size:10px; background:#fff9c4;">¿Quién eres, Señor? —Yo soy Jesús, a quien tú persigues...</div>
+        <div class="fx" style="top:55px; left:8px; font-size:24px; transform:rotate(-12deg);">¡FLASH!</div>
+        <div class="starburst" style="top:8px; right:8px;">¡La gran conversión!</div>
+      </div>
+
+      <div class="panel" style="min-height:200px; position:relative;">
+        <div class="panel-title">Ananías lo sana (Hch 9)</div>
+        <svg viewBox="0 0 180 175" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="175" fill="#e8d5a0"/>
+          <rect x="10" y="10" width="160" height="155" rx="6" fill="#f5ead0"/>
+          <rect x="65" y="15" width="50" height="40" rx="6" fill="#87CEEB"/>
+          <line x1="90" y1="15" x2="90" y2="50" stroke="#8B6914" stroke-width="2"/>
+          <rect x="25" y="100" width="130" height="20" rx="4" fill="#c8a86c"/>
+          <rect x="20" y="90" width="30" height="30" rx="4" fill="#e8c080"/>
+          <g transform="translate(45,88)">
+            <circle cx="12" cy="0" r="10" fill="#c8a07a"/>
+            <line x1="7" y1="0" x2="11" y2="-1" stroke="#7a5a14" stroke-width="2" stroke-linecap="round"/>
+            <line x1="13" y1="-1" x2="17" y2="0" stroke="#7a5a14" stroke-width="2" stroke-linecap="round"/>
+            <rect x="4" y="10" width="16" height="22" rx="3" fill="#5c3a1a"/>
+          </g>
+          <g transform="translate(90,60)">
+            <circle cx="15" cy="0" r="10" fill="#f5c98a"/>
+            <rect x="5" y="10" width="20" height="32" rx="5" fill="#3a8a3a"/>
+            <line x1="5" y1="20" x2="-5" y2="35" stroke="#f5c98a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="25" y1="20" x2="25" y2="36" stroke="#f5c98a" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="62" cy="88" rx="5" ry="3" fill="#d4b090" opacity="0.7" transform="rotate(20,62,88)"/>
+          <ellipse cx="70" cy="96" rx="4" ry="2.5" fill="#c4a080" opacity="0.7" transform="rotate(-15,70,96)"/>
+          <ellipse cx="90" cy="88" rx="45" ry="25" fill="#ffd700" opacity="0.15"/>
+          <text x="90" y="150" text-anchor="middle" fill="#2a6a2a" font-family="Bangers,cursive" font-size="14">¡Sus ojos se abrieron!</text>
+        </svg>
+        <div class="bubble" style="top:40px; right:8px; max-width:100px; font-size:10px;">Hermano Saulo, el Señor me envía para que recobres la vista</div>
+      </div>
+    </div>
+
+    <div class="panels-row">
+      <div class="panel panel-wide" style="min-height:145px; position:relative;">
+        <div class="panel-title" style="background:#1a3a8a;">Los viajes misioneros de Pablo (Hch 13-21)</div>
+        <svg viewBox="0 0 340 125" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="125" fill="#b8d4e8"/>
+          <ellipse cx="170" cy="62" rx="150" ry="45" fill="#87CEEB" opacity="0.6"/>
+          <ellipse cx="80" cy="40" rx="70" ry="30" fill="#c8d890"/>
+          <ellipse cx="260" cy="40" rx="70" ry="30" fill="#d4c890"/>
+          <ellipse cx="170" cy="90" rx="100" ry="25" fill="#d4b890"/>
+          <circle cx="90" cy="38" r="5" fill="#c0392b"/>
+          <text x="90" y="30" text-anchor="middle" fill="#1a0a2e" font-size="9" font-weight="bold">Antioquía</text>
+          <circle cx="170" cy="42" r="5" fill="#c0392b"/>
+          <text x="170" y="34" text-anchor="middle" fill="#1a0a2e" font-size="9" font-weight="bold">Éfeso</text>
+          <circle cx="245" cy="36" r="5" fill="#c0392b"/>
+          <text x="245" y="28" text-anchor="middle" fill="#1a0a2e" font-size="9" font-weight="bold">Filipos</text>
+          <circle cx="295" cy="45" r="5" fill="#c0392b"/>
+          <text x="295" y="37" text-anchor="middle" fill="#1a0a2e" font-size="9" font-weight="bold">Corinto</text>
+          <circle cx="310" cy="65" r="6" fill="#2e7d32"/>
+          <text x="310" y="57" text-anchor="middle" fill="#1a0a2e" font-size="9" font-weight="bold">Roma</text>
+          <circle cx="178" cy="90" r="5" fill="#ffd700"/>
+          <text x="178" y="82" text-anchor="middle" fill="#1a0a2e" font-size="9" font-weight="bold">Jerusalén</text>
+          <path d="M90,38 Q130,30 170,42" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-dasharray="6 3"/>
+          <path d="M170,42 Q208,38 245,36" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-dasharray="6 3"/>
+          <path d="M245,36 Q270,40 295,45" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-dasharray="6 3"/>
+          <path d="M295,45 Q302,55 310,65" stroke="#1a3a8a" stroke-width="2.5" fill="none" stroke-dasharray="6 3"/>
+          <path d="M90,38 Q130,60 178,90" stroke="#2e7d32" stroke-width="1.5" fill="none" stroke-dasharray="4 3" opacity="0.7"/>
+          <g transform="translate(70,50)">
+            <circle cx="10" cy="0" r="7" fill="#c8a07a"/>
+            <rect x="4" y="7" width="12" height="20" rx="3" fill="#c0392b"/>
+            <line x1="3" y1="7" x2="-2" y2="35" stroke="#8B6914" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="14" y="10" width="10" height="8" rx="1" fill="#e8d5a0"/>
+          </g>
+          <g transform="translate(25,90)">
+            <circle cx="0" cy="0" r="14" fill="white" opacity="0.8"/>
+            <line x1="0" y1="-12" x2="0" y2="12" stroke="#c0392b" stroke-width="1.5"/>
+            <line x1="-12" y1="0" x2="12" y2="0" stroke="#1a0a2e" stroke-width="1.5"/>
+            <text x="0" y="-14" text-anchor="middle" fill="#c0392b" font-size="8" font-weight="bold">N</text>
+          </g>
+        </svg>
+        <div class="caption-box bottom-right" style="max-width:130px; font-size:9px;">Pablo llevó el Evangelio por toda Asia Menor, Grecia y llegó a Roma</div>
+      </div>
+
+      <div class="panel" style="min-height:145px; position:relative;">
+        <div class="panel-title" style="background:#5d4037;">¡Terremoto en Filipos! (Hch 16)</div>
+        <svg viewBox="0 0 170 125" xmlns="http://www.w3.org/2000/svg">
+          <rect width="170" height="125" fill="#2c1a0a"/>
+          <rect x="5" y="5" width="160" height="115" rx="4" fill="#3d2810"/>
+          <rect x="10" y="20" width="35" height="18" rx="2" fill="#4a3218" stroke="#2c1a0a" stroke-width="1"/>
+          <rect x="48" y="20" width="35" height="18" rx="2" fill="#5a3c20" stroke="#2c1a0a" stroke-width="1"/>
+          <rect x="86" y="20" width="35" height="18" rx="2" fill="#4a3218" stroke="#2c1a0a" stroke-width="1"/>
+          <rect x="10" y="40" width="28" height="18" rx="2" fill="#5a3c20" stroke="#2c1a0a" stroke-width="1"/>
+          <rect x="40" y="40" width="42" height="18" rx="2" fill="#4a3218" stroke="#2c1a0a" stroke-width="1"/>
+          <path d="M40,100 Q48,92 55,100 Q62,108 70,100 Q78,92 85,100" stroke="#8B7355" stroke-width="3" fill="none"/>
+          <path d="M85,5 L65,60 L105,60z" fill="#ffd700" opacity="0.2"/>
+          <g transform="translate(38,55)">
+            <circle cx="12" cy="0" r="8" fill="#c8a07a"/>
+            <rect x="5" y="8" width="14" height="25" rx="3" fill="#5c3a1a"/>
+            <line x1="5" y1="14" x2="-5" y2="4" stroke="#c8a07a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="19" y1="14" x2="29" y2="4" stroke="#c8a07a" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(90,58)">
+            <circle cx="12" cy="0" r="8" fill="#f5c98a"/>
+            <rect x="5" y="8" width="14" height="24" rx="3" fill="#4a2a1a"/>
+            <line x1="5" y1="14" x2="-5" y2="4" stroke="#f5c98a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="19" y1="14" x2="29" y2="4" stroke="#f5c98a" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <path d="M0,85 Q40,75 85,90 Q130,105 170,80" stroke="#ffd700" stroke-width="2.5" fill="none" opacity="0.7"/>
+          <text x="65" y="35" fill="#ffd700" font-size="16" opacity="0.8">♪</text>
+          <text x="100" y="30" fill="#ffd700" font-size="12" opacity="0.8">♫</text>
+        </svg>
+        <div class="bubble top" style="bottom:18px; right:8px; max-width:105px; font-size:10px;">¡Las cadenas cayeron y las puertas se abrieron solas!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PÁGINA 4 -->
+  <div class="section-divider">✦ JUICIO, NAUFRAGIO Y ROMA ✦</div>
+  <div class="comic-page">
+    <div class="page-banner">
+      <span>CAPÍTULO 4 · EL FIN DEL VIAJE: PABLO EN ROMA</span>
+      <span class="page-num">PÁG 4</span>
+    </div>
+    <div class="panels-row">
+      <div class="panel" style="min-height:160px; position:relative;">
+        <div class="panel-title">Pablo ante reyes (Hch 25-26)</div>
+        <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="140" fill="#e8d5a0"/>
+          <rect x="60" y="10" width="80" height="80" rx="4" fill="#c8a86c"/>
+          <rect x="80" y="25" width="40" height="50" rx="4" fill="#ffd700"/>
+          <rect x="75" y="22" width="50" height="8" rx="3" fill="#daa520"/>
+          <g transform="translate(88,25)">
+            <circle cx="12" cy="0" r="8" fill="#f5c98a"/>
+            <polygon points="5,-2 12,-10 19,-2" fill="#ffd700"/>
+            <rect x="5" y="-3" width="14" height="4" rx="1" fill="#ffd700"/>
+            <rect x="6" y="8" width="12" height="28" rx="3" fill="#8B0000"/>
+          </g>
+          <g transform="translate(130,35)">
+            <circle cx="10" cy="0" r="8" fill="#f5c98a"/>
+            <ellipse cx="10" cy="-4" rx="12" ry="8" fill="#4a2a8a"/>
+            <rect x="3" y="8" width="14" height="24" rx="3" fill="#4a2a8a"/>
+          </g>
+          <g transform="translate(10,55)">
+            <circle cx="10" cy="0" r="7" fill="#c8a07a"/>
+            <rect x="2" y="8" width="16" height="28" rx="3" fill="#8B7355"/>
+            <rect x="3" y="-5" width="14" height="8" rx="2" fill="#8B7355"/>
+            <line x1="10" y1="-8" x2="10" y2="-16" stroke="#c0392b" stroke-width="3"/>
+            <line x1="18" y1="-5" x2="18" y2="40" stroke="#8B7355" stroke-width="2"/>
+            <polygon points="15,-8 18,-16 21,-8" fill="#c0c0c0"/>
+          </g>
+          <g transform="translate(55,55)">
+            <circle cx="12" cy="0" r="9" fill="#c8a07a"/>
+            <rect x="3" y="9" width="18" height="30" rx="4" fill="#c0392b"/>
+            <line x1="21" y1="15" x2="35" y2="5" stroke="#c8a07a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="37" cy="4" r="5" fill="#c8a07a"/>
+          </g>
+          <path d="M68,72 Q72,68 78,72" stroke="#8B7355" stroke-width="2.5" fill="none"/>
+        </svg>
+        <div class="bubble" style="top:10px; left:8px; max-width:110px; font-size:10px;">¡No estoy loco, excelente Festo! Son palabras de verdad</div>
+      </div>
+
+      <div class="panel panel-wide" style="min-height:160px; position:relative;">
+        <div class="panel-title" style="background:#0d47a1;">Naufragio camino a Roma (Hch 27)</div>
+        <svg viewBox="0 0 310 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="310" height="140" fill="#1a2a4a"/>
+          <ellipse cx="80" cy="25" rx="70" ry="22" fill="#2a3a5a"/>
+          <ellipse cx="200" cy="20" rx="80" ry="25" fill="#3a4a6a"/>
+          <ellipse cx="280" cy="30" rx="50" ry="18" fill="#2a3a5a"/>
+          <path d="M100,5 L88,35 L96,35 L82,65" stroke="#ffd700" stroke-width="2.5" fill="none" opacity="0.9"/>
+          <path d="M220,0 L208,28 L216,28 L202,58" stroke="#ffd700" stroke-width="2" fill="none" opacity="0.7"/>
+          <path d="M0,80 Q30,65 60,80 Q90,95 120,80 Q150,65 180,80 Q210,95 240,80 Q270,65 310,80 L310,140 L0,140z" fill="#1a5a8a"/>
+          <path d="M0,90 Q25,75 55,90 Q85,105 115,90 Q145,75 175,90 Q205,105 235,90 Q265,75 310,85 L310,140 L0,140z" fill="#2a6a9a" opacity="0.7"/>
+          <path d="M15,82 Q30,72 45,82" stroke="white" stroke-width="2" fill="none" opacity="0.6"/>
+          <path d="M85,78 Q100,68 115,78" stroke="white" stroke-width="2" fill="none" opacity="0.6"/>
+          <path d="M165,82 Q180,72 195,82" stroke="white" stroke-width="2" fill="none" opacity="0.6"/>
+          <path d="M240,80 Q260,70 280,80" stroke="white" stroke-width="2" fill="none" opacity="0.6"/>
+          <g transform="translate(70,55)">
+            <path d="M0,30 Q50,20 100,30 L90,60 L10,60z" fill="#8B5e3c"/>
+            <path d="M0,30 Q-10,50 10,60" fill="#7a4e2c"/>
+            <line x1="50" y1="5" x2="45" y2="60" stroke="#5c3a1a" stroke-width="4" transform="rotate(15,50,5)"/>
+            <path d="M50,5 Q80,20 70,50 L50,40z" fill="white" opacity="0.7"/>
+            <rect x="90" y="55" width="30" height="6" rx="2" fill="#8B5e3c" transform="rotate(-25,90,55)"/>
+          </g>
+          <g transform="translate(20,100)">
+            <circle cx="10" cy="0" r="6" fill="#f5c98a"/>
+            <ellipse cx="10" cy="8" rx="14" ry="6" fill="#87CEEB" opacity="0.5"/>
+          </g>
+          <g transform="translate(170,95)">
+            <circle cx="10" cy="0" r="6" fill="#c8a07a"/>
+            <rect x="2" y="6" width="12" height="5" rx="2" fill="#8B5e3c"/>
+          </g>
+          <g transform="translate(230,78)">
+            <circle cx="12" cy="0" r="9" fill="#c8a07a"/>
+            <circle cx="12" cy="0" r="13" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.7"/>
+            <rect x="3" y="9" width="18" height="28" rx="4" fill="#c0392b"/>
+            <line x1="3" y1="18" x2="-8" y2="8" stroke="#c8a07a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="21" y1="18" x2="32" y2="8" stroke="#c8a07a" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <line x1="30" y1="0" x2="20" y2="40" stroke="white" stroke-width="0.8" opacity="0.3"/>
+          <line x1="80" y1="0" x2="70" y2="40" stroke="white" stroke-width="0.8" opacity="0.3"/>
+          <line x1="140" y1="0" x2="130" y2="40" stroke="white" stroke-width="0.8" opacity="0.3"/>
+          <line x1="200" y1="0" x2="190" y2="40" stroke="white" stroke-width="0.8" opacity="0.3"/>
+          <line x1="260" y1="0" x2="250" y2="40" stroke="white" stroke-width="0.8" opacity="0.3"/>
+        </svg>
+        <div class="bubble" style="bottom:22px; right:8px; max-width:110px; font-size:10px;">¡Ánimo! No habrá pérdida de vidas, solo del barco</div>
+        <div class="fx" style="top:8px; right:40px; font-size:18px; color:#87CEEB; text-shadow:1px 1px 0 #0d47a1;">¡TORMENTA!</div>
+      </div>
+    </div>
+
+    <div class="panels-row">
+      <div class="panel" style="min-height:140px; position:relative;">
+        <div class="panel-title">Milagros en Malta (Hch 28)</div>
+        <svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+          <rect width="180" height="120" fill="#f5ead0"/>
+          <rect x="0" y="70" width="180" height="50" fill="#e8c880"/>
+          <rect x="0" y="60" width="180" height="15" fill="#87CEEB" opacity="0.5"/>
+          <path d="M90,55 Q83,68 78,80 Q83,88 90,90 Q97,88 102,80 Q97,68 90,55z" fill="#ff4500" opacity="0.9"/>
+          <path d="M90,62 Q85,72 83,80 Q86,86 90,87 Q94,86 97,80 Q95,72 90,62z" fill="#ffd700"/>
+          <g transform="translate(55,45)">
+            <circle cx="12" cy="0" r="9" fill="#c8a07a"/>
+            <rect x="3" y="9" width="18" height="30" rx="4" fill="#c0392b"/>
+            <line x1="21" y1="15" x2="40" y2="25" stroke="#c8a07a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M42,22 Q52,15 60,22 Q65,28 58,35" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <polygon points="58,33 62,38 54,37" fill="#2e7d32"/>
+          </g>
+          <g transform="translate(110,52)">
+            <circle cx="10" cy="0" r="7" fill="#8B6914"/>
+            <rect x="3" y="7" width="14" height="22" rx="3" fill="#5c3a8a"/>
+          </g>
+          <g transform="translate(135,55)">
+            <circle cx="10" cy="0" r="7" fill="#c8a07a"/>
+            <rect x="3" y="7" width="14" height="22" rx="3" fill="#3a6a3a"/>
+          </g>
+          <text x="90" y="115" text-anchor="middle" fill="#5c3a1a" font-family="Bangers,cursive" font-size="13">Isla de Malta</text>
+        </svg>
+        <div class="bubble" style="top:12px; right:8px; max-width:95px; font-size:10px;">¡Este hombre es un dios, la víbora no lo mató!</div>
+      </div>
+
+      <div class="panel panel-wide" style="min-height:140px; position:relative;">
+        <div class="panel-title" style="background:#2e7d32; font-size:15px;">¡Pablo llega a Roma! (Hch 28:30-31)</div>
+        <svg viewBox="0 0 310 120" xmlns="http://www.w3.org/2000/svg">
+          <rect width="310" height="120" fill="#87CEEB"/>
+          <circle cx="265" cy="25" r="22" fill="#ffd700" opacity="0.9"/>
+          <rect x="10" y="55" width="90" height="55" rx="4" fill="#c8a86c"/>
+          <ellipse cx="55" cy="55" rx="45" ry="20" fill="#d4b478"/>
+          <rect x="18" y="65" width="15" height="25" rx="7" fill="#b09060"/>
+          <rect x="38" y="65" width="15" height="25" rx="7" fill="#b09060"/>
+          <rect x="58" y="65" width="15" height="25" rx="7" fill="#b09060"/>
+          <rect x="78" y="65" width="15" height="25" rx="7" fill="#b09060"/>
+          <rect x="200" y="40" width="100" height="70" rx="2" fill="#e8d5a0"/>
+          <rect x="195" y="36" width="110" height="8" rx="1" fill="#c8a86c"/>
+          <rect x="210" y="44" width="8" height="66" fill="#d4c090"/>
+          <rect x="232" y="44" width="8" height="66" fill="#d4c090"/>
+          <rect x="254" y="44" width="8" height="66" fill="#d4c090"/>
+          <rect x="276" y="44" width="8" height="66" fill="#d4c090"/>
+          <rect x="100" y="90" width="100" height="30" fill="#c4a870"/>
+          <line x1="120" y1="90" x2="120" y2="120" stroke="#b09060" stroke-width="1"/>
+          <line x1="150" y1="90" x2="150" y2="120" stroke="#b09060" stroke-width="1"/>
+          <line x1="180" y1="90" x2="180" y2="120" stroke="#b09060" stroke-width="1"/>
+          <g transform="translate(105,60)">
+            <circle cx="10" cy="0" r="7" fill="#f5c98a"/>
+            <rect x="3" y="7" width="14" height="22" rx="3" fill="#3a8a3a"/>
+            <line x1="17" y1="10" x2="26" y2="2" stroke="#f5c98a" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(130,62)">
+            <circle cx="10" cy="0" r="7" fill="#c8a07a"/>
+            <rect x="3" y="7" width="14" height="22" rx="3" fill="#8a3a2a"/>
+          </g>
+          <g transform="translate(155,48)">
+            <circle cx="15" cy="8" r="22" fill="#ffd700" opacity="0.2"/>
+            <circle cx="15" cy="8" r="15" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="5 2"/>
+            <circle cx="15" cy="8" r="11" fill="#c8a07a"/>
+            <circle cx="11" cy="6" r="1.5" fill="#5a3a10"/>
+            <circle cx="19" cy="6" r="1.5" fill="#5a3a10"/>
+            <path d="M11,11 Q15,15 19,11" stroke="#5a3a10" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <rect x="5" y="18" width="20" height="38" rx="5" fill="#c0392b"/>
+            <rect x="-3" y="22" width="14" height="30" rx="4" fill="#2a4a8a" transform="rotate(-6,-3,22)"/>
+            <line x1="5" y1="24" x2="-10" y2="14" stroke="#c8a07a" stroke-width="5" stroke-linecap="round"/>
+            <line x1="25" y1="24" x2="40" y2="14" stroke="#c8a07a" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <rect x="8" y="5" width="140" height="30" rx="5" fill="#fffde7" stroke="#8B6914" stroke-width="1.5"/>
+          <text x="78" y="18" text-anchor="middle" fill="#1a0a2e" font-family="Bangers,cursive" font-size="11" letter-spacing="0.5">Pablo predicó con toda</text>
+          <text x="78" y="30" text-anchor="middle" fill="#c0392b" font-family="Bangers,cursive" font-size="11" letter-spacing="0.5">valentía sin impedimento.</text>
+        </svg>
+        <div class="bubble" style="bottom:20px; left:8px; max-width:125px; font-size:10px; background:#f0fff0; border-color:#2e7d32;">El reino de Dios llegó hasta los confines de la tierra</div>
+        <div class="starburst" style="bottom:8px; right:8px; background:#c0392b; color:white;">¡FIN DEL LIBRO!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMEN -->
+  <div style="background:#1a0a2e; padding:16px; border-top:4px solid #ffd700;">
+    <div style="background:#2d1b69; border-radius:8px; padding:14px; border:1px solid #ffd700; margin-bottom:12px;">
+      <div style="font-family:Bangers,cursive; font-size:20px; color:#ffd700; letter-spacing:2px; margin-bottom:10px; text-align:center;">✦ RESUMEN DEL LIBRO DE HECHOS ✦</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12px; color:#e8d5ff; line-height:1.6;">
+        <div><strong style="color:#ffd700;">📖 Capítulos 1-2:</strong> Ascensión, Pentecostés y el nacimiento de la Iglesia. Pedro predica y 3,000 personas se convierten.</div>
+        <div><strong style="color:#ffd700;">📖 Capítulos 3-7:</strong> Milagros de Pedro, primera comunidad cristiana, persecuciones y el martirio de Esteban.</div>
+        <div><strong style="color:#ffd700;">📖 Capítulos 8-12:</strong> Felipe evangeliza a Samaria. Conversión de Pablo. Pedro bautiza al gentil Cornelio.</div>
+        <div><strong style="color:#ffd700;">📖 Capítulos 13-28:</strong> Tres viajes misioneros de Pablo. Naufragio. Llega a Roma como prisionero pero predica libremente.</div>
+      </div>
+    </div>
+    <div style="text-align:center; color:#c9a0ff; font-size:12px; letter-spacing:1px; line-height:1.6;">
+      MENSAJE CENTRAL · El Espíritu Santo guía a la Iglesia desde Jerusalén hasta los confines de la tierra · Hch 1:8
+    </div>
+  </div>
+
+  <div class="mag-footer">
+    <span>REVISTA FE &amp; HISTORIA · EDICIÓN ESPECIAL</span>
+    <span>Basado en el libro canónico de Hechos de los Apóstoles</span>
+    <span>© Cómic Educativo Bíblico</span>
+  </div>
+
+</div>
+</body>
+</html>
